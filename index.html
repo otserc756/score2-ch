@@ -247,7 +247,8 @@
 
     <aside class="results">
       <section class="card result-card" id="result" aria-live="polite"></section>
-      <button type="button" class="btn btn-primary btn-print" id="btn-print" data-i18n="actions.print" disabled>Stampa foglio paziente</button>
+      <button type="button" class="btn btn-primary btn-print" id="btn-pdf" data-i18n="actions.downloadPdf" disabled>Scarica foglio paziente (PDF)</button>
+      <button type="button" class="btn btn-print" id="btn-print" data-i18n="actions.print" disabled>Stampa foglio paziente</button>
       <section class="card" id="axenita-card">
         <h2 data-i18n="sections.axenita">Riga per la cartella clinica</h2>
         <textarea id="axenita-line" readonly rows="2" aria-describedby="axenita-help"></textarea>
@@ -415,6 +416,8 @@
   <script src="src/ui/settings.js"></script>
   <script src="src/ui/axenita.js"></script>
   <script src="src/ui/sheet.js"></script>
+  <script src="src/ui/pdf.js"></script>
+  <script src="src/ui/sheetpdf.js"></script>
   <script src="src/ui/app.js"></script>
   <script src="src/ui/pwa.js"></script>
 </body>

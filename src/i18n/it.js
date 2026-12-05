@@ -19,7 +19,9 @@
       apply: 'Applica',
       copy: 'Copia',
       copied: 'Copiato',
-      print: 'Stampa foglio paziente'
+      print: 'Stampa foglio paziente',
+      downloadPdf: 'Scarica foglio paziente (PDF)',
+      pdfError: 'Non è stato possibile creare il PDF. Usa «Stampa foglio paziente».'
     },
     sections: {
       patient: 'Paziente',

@@ -5,6 +5,14 @@ Le versioni 0.x sono **beta**, in prova in studio. Su GitHub sono pubblicate com
 
 Il formato di ogni versione è: **Aggiunto** (funzioni nuove), **Modificato** (cambiamenti a funzioni esistenti), **Corretto** (errori risolti), **Contenuti clinici** (cambiamenti di soglie, obiettivi o testi basati sulle linee guida).
 
+## [0.9.3] – 05.12.2026
+
+### Aggiunto
+- **Pulsante «Scarica foglio paziente (PDF)»**: il foglio A4 si scarica direttamente come file PDF, senza passare dalla finestra di stampa.
+  - Il file si chiama «SCORE2 - Cognome Nome - data della visita.pdf». Nel nome del file le lettere accentate diventano semplici (Müller → Mueller), perché alcuni sistemi rifiutano gli accenti nei nomi dei file; nel foglio restano.
+  - Il PDF è creato nel computer, senza librerie esterne e senza rete, come il resto dell'app. Contiene gli stessi dati del foglio stampato, logo compreso.
+  - Il pulsante «Stampa foglio paziente» resta disponibile.
+
 ## [0.9.2] – 22.11.2026
 
 ### Aggiunto

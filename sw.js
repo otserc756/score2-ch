@@ -44,6 +44,8 @@ const FILES = [
   'src/ui/settings.js',
   'src/ui/axenita.js',
   'src/ui/sheet.js',
+  'src/ui/pdf.js',
+  'src/ui/sheetpdf.js',
   'src/ui/pwa.js',
   'src/ui/app.js'
 ];

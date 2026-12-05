@@ -16,7 +16,7 @@ App per calcolare il rischio cardiovascolare a 10 anni con **SCORE2**, **SCORE2-
 - **Controllo preliminare** delle condizioni che definiscono il rischio senza bisogno dello score: ASCVD, danno d'organo da diabete, insufficienza renale cronica, ipercolesterolemia familiare, fattore singolo marcatamente elevato. L'app propone le caselle deducibili dai valori inseriti.
 - **«Cosa cambia se…»:** stima del rischio smettendo di fumare, con PAS 130 mmHg, con il colesterolo totale ridotto di 1 mmol/L e, nel diabete, con HbA1c 53 mmol/mol.
 - **Riga per la cartella clinica** (Axenita), da copiare con un clic, senza dati anagrafici.
-- **Foglio A4 per il paziente**, a colori e leggibile anche in bianco e nero, da stampare o salvare in PDF.
+- **Foglio A4 per il paziente**, a colori e leggibile anche in bianco e nero: si scarica direttamente in PDF con un clic, oppure si stampa.
 - **Promemoria per il medico**, con le fonti delle linee guida ESC per ogni voce.
 - **Due lingue**, italiano e tedesco. La lingua del foglio paziente si sceglie a parte da quella dell'interfaccia.
 
@@ -100,7 +100,7 @@ I coefficienti dei modelli sono stati confrontati con il pacchetto R RiskScoresc
 - **Nessuna dipendenza e nessun passaggio di compilazione.** HTML, CSS e JavaScript semplice, che funzionano anche aprendo `index.html` da una cartella.
 - **Struttura del codice:**
   - `src/calc/`: il motore di calcolo, con funzioni pure e testabili (modelli, categorie, checklist, scenari, conversioni, eGFR);
-  - `src/ui/`: l'interfaccia, la riga per Axenita, il foglio paziente, le impostazioni e la registrazione dell'app installabile;
+  - `src/ui/`: l'interfaccia, la riga per Axenita, il foglio paziente (anche in PDF, con il piccolo generatore `pdf.js`), le impostazioni e la registrazione dell'app installabile;
   - `src/i18n/`: i testi dell'interfaccia. Per aggiungere il francese: copiare `it.js` in `fr.js`, tradurlo e aggiungere `'fr'` in `i18n.js`, `settings.js` e `index.html`;
   - `src/reminders/`: i promemoria per il medico e le fonti, facili da aggiornare quando cambiano le linee guida;
   - `config.js`: le impostazioni predefinite;

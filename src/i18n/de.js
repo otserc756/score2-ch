@@ -19,7 +19,9 @@
       apply: 'Übernehmen',
       copy: 'Kopieren',
       copied: 'Kopiert',
-      print: 'Patientenblatt drucken'
+      print: 'Patientenblatt drucken',
+      downloadPdf: 'Patientenblatt herunterladen (PDF)',
+      pdfError: 'Das PDF konnte nicht erstellt werden. Bitte «Patientenblatt drucken» verwenden.'
     },
     sections: {
       patient: 'Patient/in',

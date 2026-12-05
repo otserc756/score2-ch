@@ -61,7 +61,7 @@ FUNZIONI DI OUTPUT
 2. Avvisi: lo score non si applica alle condizioni della checklist; i valori fuori dal range del modello vanno segnalati.
 3. "Cosa cambia se…": ricalcola il rischio smettendo di fumare, con PAS 130 mmHg e con colesterolo totale ridotto di 1 mmol/L. Per i diabetici aggiungi HbA1c a 53 mmol/mol (7%). Indica chiaramente che sono stime indicative: il modello non è stato costruito per prevedere l'effetto di un intervento.
 4. Riga per Axenita, testo semplice con pulsante Copia e senza dati anagrafici. Esempio: "SCORE2 (regione a basso rischio): 12.9% a 10 anni – rischio molto alto (M, 69 a, fumatore, PAS 140, CT 5.23, HDL 1.24, non-HDL 3.99 mmol/L). Obiettivo LDL <1.4 mmol/L."
-5. Foglio paziente A4 (CSS @media print, window.print, salvabile come PDF dal dialogo di stampa):
+5. Foglio paziente A4: si scarica direttamente in PDF (generato nel browser da src/ui/sheetpdf.js, senza librerie) oppure si stampa (CSS @media print, window.print):
    - intestazione dello studio, configurabile in un file config.json;
    - nome, cognome, data di nascita e data della visita;
    - indicatore colorato del rischio (verde, giallo, arancio, rosso);

@@ -430,16 +430,36 @@
   function setPrintTitle() {
     const st = lastAssessment;
     if (!st) return;
-    const p = st.read.patient;
-    const parts = ['SCORE2', [p.lastName, p.firstName].filter(Boolean).join(' '),
-      p.visit ? E.age.formatSwissDate(p.visit) : ''].filter(Boolean);
     savedTitle = document.title;
-    document.title = parts.join(' - ');
+    document.title = E.sheetPdf.title(st.read.patient, E.age.formatSwissDate);
   }
 
   function printSheet() {
     if (!renderSheet()) return;
     window.print();
+  }
+
+  /** Scarica il foglio paziente come PDF, senza la finestra di stampa. */
+  async function downloadPdf() {
+    const st = lastAssessment;
+    const model = st ? E.sheet.buildModel(st.assessment, st.read, settings) : null;
+    if (!model) return;
+    const btn = $('btn-pdf');
+    btn.disabled = true;
+    try {
+      const sl = settings.sheetLanguage;
+      const name = E.sheetPdf.fileName(st.read.patient, E.age.formatSwissDate);
+      const logo = await E.sheetPdf.prepareLogo(model.practice && model.practice.logo);
+      const bytes = E.sheetPdf.build(model, (k, p) => E.i18n.t(sl, k, p), E.age.formatSwissDate, E.age.today(),
+        logo, { title: E.sheetPdf.title(st.read.patient, E.age.formatSwissDate) });
+      E.sheetPdf.download(bytes, name);
+    } catch (e) {
+      console.error(e);
+      window.alert(t('actions.pdfError'));
+    } finally {
+      const a = lastAssessment && lastAssessment.assessment;
+      btn.disabled = !(a && (a.calc.ok || a.category));
+    }
   }
 
   function update() {
@@ -451,7 +471,7 @@
     renderWhatIf(a);
     renderSuggestions(a, r);
     renderAxenita(a, r);
-    $('btn-print').disabled = !(a.calc.ok || a.category);
+    $('btn-print').disabled = $('btn-pdf').disabled = !(a.calc.ok || a.category);
     if (document.body.classList.contains('sheet-preview')) renderSheet();
   }
 
@@ -648,6 +668,7 @@
     $('btn-new').addEventListener('click', newPatient);
     $('btn-copy').addEventListener('click', copyLine);
     $('btn-print').addEventListener('click', printSheet);
+    $('btn-pdf').addEventListener('click', downloadPdf);
     // Anche Cmd/Ctrl+P stampa il foglio
     window.addEventListener('beforeprint', () => { renderSheet(); setPrintTitle(); });
     window.addEventListener('afterprint', () => { if (savedTitle) { document.title = savedTitle; savedTitle = null; } });
