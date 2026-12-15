@@ -1,6 +1,7 @@
 /*
  * Impostazioni dello studio: lingue, regione di rischio, intestazione.
- * Sono l'UNICA cosa salvata dall'app (localStorage del browser). I dati del paziente no.
+ * Sono l'UNICA cosa salvata dall'app nel browser (localStorage). I dati del paziente no: possono
+ * andare solo nell'archivio online facoltativo, cifrati (vedi src/archive/archive.js).
  */
 (function (root) {
   'use strict';
@@ -11,6 +12,7 @@
   var REGIONS = ['low', 'moderate', 'high', 'veryHigh'];
   var PRACTICE_FIELDS = ['name', 'doctors', 'specialty', 'address', 'phone', 'email'];
   var MAX_TEXT = 300;
+  var MAX_URL = 200;
   var MAX_LOGO_BYTES = 300 * 1024;
   // Un data URL in base64 è circa 4/3 della dimensione del file.
   var MAX_LOGO_CHARS = Math.ceil(MAX_LOGO_BYTES * 4 / 3) + 100;
@@ -20,6 +22,7 @@
     sheetLanguage: 'it',
     region: 'low',
     axenitaEsc2025: false,
+    archiveUrl: '',
     practice: { name: '', doctors: '', specialty: '', address: '', phone: '', email: '', logo: '' }
   };
 
@@ -43,6 +46,8 @@
       sheetLanguage: LANGS.indexOf(o.sheetLanguage) >= 0 ? o.sheetLanguage : b.sheetLanguage,
       region: REGIONS.indexOf(o.region) >= 0 ? o.region : b.region,
       axenitaEsc2025: typeof o.axenitaEsc2025 === 'boolean' ? o.axenitaEsc2025 : !!b.axenitaEsc2025,
+      // Indirizzo del server dell'archivio: si controlla quando si usa (qui può essere ancora incompleto)
+      archiveUrl: typeof o.archiveUrl === 'string' ? o.archiveUrl.trim().slice(0, MAX_URL) : (b.archiveUrl || ''),
       practice: {}
     };
     var p = o.practice && typeof o.practice === 'object' ? o.practice : {};
@@ -98,7 +103,8 @@
    * Se il testo dell'avviso cambia in modo sostanziale, aumentare DISCLAIMER_VERSION.
    */
   var DISCLAIMER_KEY = 'escscore.disclaimer';
-  var DISCLAIMER_VERSION = 1;
+  // 2: avviso sulla privacy aggiornato per l'archivio online
+  var DISCLAIMER_VERSION = 2;
 
   function disclaimerAccepted(storage) {
     var s = getStorage(storage);

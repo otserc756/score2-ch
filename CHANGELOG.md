@@ -5,6 +5,21 @@ Le versioni 0.x sono **beta**, in prova in studio. Su GitHub sono pubblicate com
 
 Il formato di ogni versione è: **Aggiunto** (funzioni nuove), **Modificato** (cambiamenti a funzioni esistenti), **Corretto** (errori risolti), **Contenuti clinici** (cambiamenti di soglie, obiettivi o testi basati sulle linee guida).
 
+## [0.10.0] – 15.12.2026
+
+### Aggiunto
+- **Archivio online dei pazienti degli ultimi 15 giorni**, facoltativo e cifrato end-to-end.
+  - «Salva nell'archivio» salva il paziente; «Pazienti recenti» mostra l'elenco, da cui si riapre un paziente per aggiornare i valori alla visita successiva e ricalcolare lo score.
+  - Si conserva solo l'ultima visita di ogni paziente, riconosciuto da cognome, nome e data di nascita.
+  - I dati sono cifrati nel browser con la password dell'archivio prima dell'invio: il server non può leggerli e la password non lascia mai il computer.
+  - Ogni paziente si cancella da solo 15 giorni dopo l'ultimo salvataggio.
+  - L'archivio si blocca dopo 15 minuti di inattività.
+  - Il server è un Cloudflare Worker gratuito, da preparare una volta sola: guida in `docs/archivio-online.md`.
+
+### Modificato
+- **Avviso al primo avvio e testi sulla privacy** aggiornati per l'archivio online: l'avviso viene richiesto di nuovo.
+- **Connessioni:** la pagina permette ora le connessioni verso i server dell'archivio (`*.workers.dev`), e solo quelle.
+
 ## [0.9.3] – 05.12.2026
 
 ### Aggiunto

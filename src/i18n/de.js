@@ -9,7 +9,7 @@
       title: 'Kardiovaskuläres 10-Jahres-Risiko',
       subtitle: 'SCORE2 · SCORE2-OP · SCORE2-Diabetes (ESC)',
       disclaimer: 'Hilfsmittel zur klinischen Entscheidungsfindung, kein zertifiziertes Medizinprodukt. Das Ergebnis muss ärztlich beurteilt werden.',
-      privacy: 'Alle Berechnungen erfolgen auf diesem Computer. Patientendaten werden weder gespeichert noch übermittelt.'
+      privacy: 'Alle Berechnungen erfolgen auf diesem Computer. Patientendaten werden weder gespeichert noch übermittelt, ausser Sie speichern sie im Online-Archiv, das vor dem Senden verschlüsselt wird.'
     },
     actions: {
       newPatient: 'Neuer Patient',
@@ -195,9 +195,22 @@
       resetConfirm: 'Standardeinstellungen wiederherstellen? Der Briefkopf der Praxis wird gelöscht.',
       importError: 'Ungültige Datei: Einstellungen nicht importiert.',
       imported: 'Einstellungen importiert.',
-      storageNote: 'Die Einstellungen bleiben nur in diesem Browser. Exportieren Sie sie, um sie auf einen anderen Computer zu übertragen. Patientendaten werden nie gespeichert.',
+      storageNote: 'Die Einstellungen bleiben nur in diesem Browser. Exportieren Sie sie, um sie auf einen anderen Computer zu übertragen. Patientendaten werden nicht in diesem Browser gespeichert.',
       storageUnavailable: 'Dieser Browser erlaubt das Speichern der Einstellungen nicht: Sie gelten nur, bis die Seite geschlossen wird.',
-      version: 'Version {version} ({build})'
+      version: 'Version {version} ({build})',
+      archive: 'Online-Archiv (Patientinnen und Patienten der letzten 15 Tage)',
+      archiveUrl: 'Adresse des Servers (Cloudflare Worker)',
+      archiveUrlHelp: 'Zum Beispiel https://score2-archivio.name.workers.dev. Leer lassen, um kein Archiv zu verwenden. Die Anleitung steht in docs/archivio-online.md.',
+      archiveUrlInvalid: 'Ungültige Adresse: Sie muss die Form https://….workers.dev haben.',
+      archiveSetup: 'Server vorbereiten (nur einmal)',
+      archiveSetupHelp: 'Wählen Sie das Passwort des Archivs, mindestens {min} Zeichen. Die App erzeugt zwei Werte für den Worker. Das Passwort wird nirgends gespeichert: Wenn Sie es vergessen, sind die Daten verloren (höchstens 15 Tage).',
+      archivePassword: 'Neues Passwort',
+      archivePasswordRepeat: 'Passwort wiederholen',
+      archiveGenerate: 'Werte erzeugen',
+      archiveGenerating: 'Wird berechnet…',
+      archiveTooShort: 'Das Passwort muss mindestens {min} Zeichen haben.',
+      archiveMismatch: 'Die beiden Passwörter stimmen nicht überein.',
+      archiveValues: 'Tragen Sie diese zwei Werte als Secrets KDF_SALT und AUTH_HASH im Worker ein. Wenn Sie sie ändern, sind bereits gespeicherte Personen nicht mehr lesbar.'
     },
     disclaimer: {
       title: 'Bevor Sie beginnen',
@@ -205,8 +218,40 @@
       notDevice: 'Sie ist kein zertifiziertes Medizinprodukt.',
       interpret: 'Das Ergebnis ist eine statistische Schätzung: Es muss ärztlich zusammen mit der klinischen Situation beurteilt werden und ersetzt weder das klinische Urteil noch die Originalleitlinien. Die Anwendung erfolgt in ärztlicher Verantwortung.',
       beta: 'Es handelt sich um eine Beta-Version in der Testphase.',
-      privacy: 'Patientendaten bleiben auf diesem Computer: Sie werden weder gespeichert noch übermittelt.',
+      privacy: 'Patientendaten bleiben auf diesem Computer und werden weder gespeichert noch übermittelt. Ausnahme ist das freiwillige Online-Archiv der Personen der letzten 15 Tage: Die Daten werden auf diesem Computer verschlüsselt, bevor sie gesendet werden, und sind nur mit Ihrem Passwort lesbar.',
       accept: 'Verstanden, weiter'
+    },
+    archive: {
+      open: 'Letzte Patienten',
+      title: 'Patientinnen und Patienten der letzten 15 Tage',
+      save: 'Im Archiv speichern',
+      saving: 'Wird gespeichert…',
+      saved: 'Um {time} im verschlüsselten Archiv gespeichert.',
+      needName: 'Zum Speichern braucht es Nachname und Geburtsdatum.',
+      notConfigured: 'Das Online-Archiv ist nicht eingerichtet: Adresse des Servers in den Einstellungen.',
+      password: 'Passwort des Archivs',
+      unlock: 'Entsperren',
+      unlocking: 'Wird geöffnet…',
+      lock: 'Sperren',
+      lockedHint: 'Die Daten sind verschlüsselt: Geben Sie das Passwort ein, um sie anzuzeigen. Das Passwort wird nicht übermittelt.',
+      unlockToSave: 'Geben Sie das Passwort ein, um die Person zu speichern.',
+      empty: 'Keine Patientinnen oder Patienten in den letzten 15 Tagen.',
+      load: 'Öffnen',
+      delete: 'Löschen',
+      deleteConfirm: '{name} aus dem Archiv löschen?',
+      visit: 'Konsultation vom {date}',
+      expires: 'wird am {date} gelöscht',
+      loaded: 'Daten der Konsultation vom {date} geladen. Werte aktualisieren und speichern.',
+      autoLocked: 'Archiv nach {minutes} Minuten ohne Aktivität gesperrt.',
+      privacy: 'Wird auf diesem Computer verschlüsselt, bevor es gesendet wird: Ohne Passwort sind die Daten nicht lesbar, auch nicht für den Serverbetreiber. Jede Person wird 15 Tage nach dem letzten Speichern gelöscht.',
+      errors: {
+        unauthorized: 'Falsches Passwort.',
+        locked: 'Zu viele Fehlversuche: in 15 Minuten erneut versuchen.',
+        network: 'Server nicht erreichbar. Internetverbindung prüfen.',
+        notConfigured: 'Der Server ist noch nicht eingerichtet (KDF_SALT und AUTH_HASH).',
+        server: 'Serverfehler. Bitte erneut versuchen.',
+        crypto: 'Dieser Browser erlaubt keine Verschlüsselung (Version von der Website mit https nötig).'
+      }
     },
     reminders: {
       title: 'Hinweise für die Ärztin / den Arzt',

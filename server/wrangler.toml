@@ -1,0 +1,18 @@
+# Configurazione per pubblicare il Worker con la riga di comando (facoltativo:
+# la guida in docs/archivio-online.md spiega anche come farlo dal sito di Cloudflare).
+#
+#   npx wrangler kv namespace create RECORDS   → copiare l'id qui sotto
+#   npx wrangler secret put AUTH_HASH          → incollare il valore mostrato dall'app
+#   npx wrangler secret put KDF_SALT           → incollare il valore mostrato dall'app
+#   npx wrangler deploy
+name = "score2-archivio"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGINS = "https://otserc756.github.io"
+
+[[kv_namespaces]]
+binding = "RECORDS"
+id = "SOSTITUIRE_CON_L_ID_DEL_NAMESPACE"

@@ -31,7 +31,14 @@
     assert.equal(s.patient, undefined);
     assert.equal(s.sbp, undefined);
     assert.equal(s.practice.extra, undefined);
-    assert.deepEqual(Object.keys(s).sort(), ['axenitaEsc2025', 'practice', 'region', 'sheetLanguage', 'uiLanguage']);
+    assert.deepEqual(Object.keys(s).sort(), ['archiveUrl', 'axenitaEsc2025', 'practice', 'region', 'sheetLanguage', 'uiLanguage']);
+  });
+
+  test('Impostazioni: indirizzo dell\'archivio online (predefinito vuoto, testo ripulito, mai dati del paziente)', function () {
+    assert.equal(S.sanitize({}).archiveUrl, '');
+    assert.equal(S.sanitize({ archiveUrl: ' https://a.b.workers.dev ' }).archiveUrl, 'https://a.b.workers.dev');
+    assert.equal(S.sanitize({ archiveUrl: 42 }).archiveUrl, '');
+    assert.equal(S.sanitize({ archiveUrl: 'x'.repeat(500) }).archiveUrl.length, 200);
   });
 
   test('Impostazioni: opzione ESC/EAS 2025 per la riga Axenita (predefinita: no)', function () {

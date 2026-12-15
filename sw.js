@@ -1,6 +1,7 @@
 /*
  * Service worker: rende l'app disponibile offline dopo la prima apertura.
- * Salva in cache solo i file dell'app (mai dati del paziente: l'app non li invia né li salva).
+ * Salva in cache solo i file dell'app, mai dati del paziente. Le richieste all'archivio online
+ * (altro dominio) non passano dalla cache.
  *
  * Aggiornamenti: la GitHub Action sostituisce BUILD a ogni pubblicazione. Il browser vede
  * un sw.js diverso, scarica i file nuovi e li usa dalla riapertura successiva dell'app.
@@ -46,6 +47,8 @@ const FILES = [
   'src/ui/sheet.js',
   'src/ui/pdf.js',
   'src/ui/sheetpdf.js',
+  'src/archive/archive.js',
+  'src/ui/archivepanel.js',
   'src/ui/pwa.js',
   'src/ui/app.js'
 ];

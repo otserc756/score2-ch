@@ -7,7 +7,7 @@
   <!-- Beta: la pagina non deve comparire nei motori di ricerca -->
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="googlebot" content="noindex, nofollow, noarchive">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file:; style-src 'self' file:; img-src 'self' file: data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file:; style-src 'self' file:; img-src 'self' file: data: blob:; connect-src https://*.workers.dev; form-action 'none'; base-uri 'none'">
   <title>SCORE2 · Rischio CV</title>
   <meta name="theme-color" content="#0f5ea8">
   <meta name="apple-mobile-web-app-title" content="SCORE2">
@@ -29,6 +29,7 @@
         <label><input type="radio" name="uiLanguage" value="de"><span>DE</span></label>
       </div>
       <button type="button" class="btn" id="btn-reminders" aria-controls="reminders" aria-expanded="false" data-i18n="actions.reminders">Promemoria</button>
+      <button type="button" class="btn" id="btn-archive" aria-controls="archive" aria-expanded="false" data-i18n="archive.open" hidden>Pazienti recenti</button>
       <button type="button" class="btn" id="btn-settings" data-i18n="actions.settings">Impostazioni</button>
       <button type="button" class="btn btn-primary" id="btn-new" data-i18n="actions.newPatient">Nuovo paziente</button>
     </nav>
@@ -249,6 +250,10 @@
       <section class="card result-card" id="result" aria-live="polite"></section>
       <button type="button" class="btn btn-primary btn-print" id="btn-pdf" data-i18n="actions.downloadPdf" disabled>Scarica foglio paziente (PDF)</button>
       <button type="button" class="btn btn-print" id="btn-print" data-i18n="actions.print" disabled>Stampa foglio paziente</button>
+      <div class="archive-save" id="archive-save" hidden>
+        <button type="button" class="btn btn-print" id="btn-archive-save" data-i18n="archive.save">Salva nell'archivio</button>
+        <p class="hint" id="archive-save-status" role="status"></p>
+      </div>
       <section class="card" id="axenita-card">
         <h2 data-i18n="sections.axenita">Riga per la cartella clinica</h2>
         <textarea id="axenita-line" readonly rows="2" aria-describedby="axenita-help"></textarea>
@@ -273,6 +278,30 @@
     </div>
     <p class="muted" id="reminders-meta"></p>
     <div id="reminders-body"></div>
+  </aside>
+
+  <!-- Archivio online dei pazienti degli ultimi 15 giorni (cifrato) -->
+  <aside id="archive" class="drawer" hidden aria-labelledby="archive-title">
+    <div class="drawer-head">
+      <h2 id="archive-title" data-i18n="archive.title">Pazienti degli ultimi 15 giorni</h2>
+      <div class="button-row">
+        <button type="button" class="btn" id="btn-archive-lock" data-i18n="archive.lock" hidden>Blocca</button>
+        <button type="button" class="btn" id="btn-archive-close" data-i18n="actions.close">Chiudi</button>
+      </div>
+    </div>
+    <form id="archive-unlock" class="archive-unlock" autocomplete="off" hidden>
+      <p class="muted" id="archive-unlock-hint"></p>
+      <!-- campo nascosto per i gestori di password -->
+      <input type="text" name="username" value="score2-archivio" autocomplete="username" hidden>
+      <div class="field">
+        <label for="archive-password" data-i18n="archive.password">Password dell'archivio</label>
+        <input id="archive-password" type="password" autocomplete="current-password" spellcheck="false">
+      </div>
+      <button type="submit" class="btn btn-primary" id="btn-archive-unlock" data-i18n="archive.unlock">Sblocca</button>
+    </form>
+    <p class="hint" id="archive-status" role="status"></p>
+    <ul class="archive-list" id="archive-list"></ul>
+    <p class="hint archive-privacy" data-i18n="archive.privacy"></p>
   </aside>
 
   <!-- Avviso al primo avvio -->
@@ -380,6 +409,46 @@
       </fieldset>
 
       <fieldset>
+        <legend data-i18n="settings.archive">Archivio online (pazienti degli ultimi 15 giorni)</legend>
+        <div class="grid">
+          <div class="field field-wide">
+            <label for="s-archiveUrl" data-i18n="settings.archiveUrl">Indirizzo del server (Cloudflare Worker)</label>
+            <input id="s-archiveUrl" name="archiveUrl" type="url" inputmode="url" maxlength="200" spellcheck="false" placeholder="https://score2-archivio.….workers.dev">
+            <small class="hint" id="s-archiveUrl-hint"></small>
+          </div>
+        </div>
+        <details class="archive-setup">
+          <summary data-i18n="settings.archiveSetup">Prepara il server (una volta sola)</summary>
+          <p class="hint" id="s-archive-setup-help"></p>
+          <div class="grid">
+            <div class="field">
+              <label for="s-archive-pw1" data-i18n="settings.archivePassword">Nuova password</label>
+              <input id="s-archive-pw1" type="password" autocomplete="new-password" spellcheck="false" data-no-settings>
+            </div>
+            <div class="field">
+              <label for="s-archive-pw2" data-i18n="settings.archivePasswordRepeat">Ripeti la password</label>
+              <input id="s-archive-pw2" type="password" autocomplete="new-password" spellcheck="false" data-no-settings>
+            </div>
+          </div>
+          <div class="button-row">
+            <button type="button" class="btn" id="s-archive-generate" data-i18n="settings.archiveGenerate">Genera i valori</button>
+          </div>
+          <p class="hint" id="s-archive-setup-status" role="status"></p>
+          <div id="s-archive-values" hidden>
+            <p class="hint" data-i18n="settings.archiveValues"></p>
+            <div class="field field-wide">
+              <label for="s-archive-salt">KDF_SALT</label>
+              <input id="s-archive-salt" type="text" readonly data-no-settings>
+            </div>
+            <div class="field field-wide">
+              <label for="s-archive-hash">AUTH_HASH</label>
+              <input id="s-archive-hash" type="text" readonly data-no-settings>
+            </div>
+          </div>
+        </details>
+      </fieldset>
+
+      <fieldset>
         <legend data-i18n="settings.backup">Salvataggio</legend>
         <div class="button-row">
           <button type="button" class="btn" id="s-export" data-i18n="settings.export">Esporta impostazioni</button>
@@ -418,7 +487,9 @@
   <script src="src/ui/sheet.js"></script>
   <script src="src/ui/pdf.js"></script>
   <script src="src/ui/sheetpdf.js"></script>
+  <script src="src/archive/archive.js"></script>
   <script src="src/ui/app.js"></script>
+  <script src="src/ui/archivepanel.js"></script>
   <script src="src/ui/pwa.js"></script>
 </body>
 </html>

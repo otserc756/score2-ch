@@ -1,6 +1,7 @@
 /*
  * Interfaccia: legge il modulo, chiama il motore di calcolo e mostra il risultato.
- * I dati del paziente esistono solo nel modulo della pagina: non vengono salvati.
+ * I dati del paziente esistono solo nel modulo della pagina: non vengono salvati, salvo
+ * nell'archivio online cifrato (src/ui/archivepanel.js), se l'utente lo usa.
  */
 (function () {
   'use strict';
@@ -524,6 +525,7 @@
     sform.elements.sheetLanguage.value = settings.sheetLanguage;
     sform.elements.region.value = settings.region;
     sform.elements.axenitaEsc2025.checked = settings.axenitaEsc2025;
+    if (document.activeElement !== sform.elements.archiveUrl) sform.elements.archiveUrl.value = settings.archiveUrl;
     PRACTICE.forEach((f) => { sform.elements[f].value = settings.practice[f]; });
     const prev = $('s-logo-preview');
     prev.hidden = !settings.practice.logo;
@@ -545,6 +547,7 @@
     if (langChanged) applyTranslations();
     fillSettingsForm();
     update();
+    if (E.archivePanel) E.archivePanel.refresh();
   }
 
   function readSettingsForm() {
@@ -552,6 +555,7 @@
     settings.sheetLanguage = sform.elements.sheetLanguage.value;
     settings.region = sform.elements.region.value;
     settings.axenitaEsc2025 = sform.elements.axenitaEsc2025.checked;
+    settings.archiveUrl = sform.elements.archiveUrl.value;
     PRACTICE.forEach((f) => { settings.practice[f] = sform.elements[f].value; });
     settings = E.settings.sanitize(settings, E.settings.defaults());
   }
@@ -562,12 +566,13 @@
       $('s-status').textContent = '';
       $('settings').showModal();
     });
+    // I campi con data-no-settings (password dell'archivio) non sono impostazioni
     sform.addEventListener('input', (e) => {
-      if (e.target.type === 'file') return;
+      if (e.target.type === 'file' || 'noSettings' in e.target.dataset) return;
       readSettingsForm(); persist(); applySettings();
     });
     sform.addEventListener('change', (e) => {
-      if (e.target.type === 'file') return;
+      if (e.target.type === 'file' || 'noSettings' in e.target.dataset) return;
       readSettingsForm(); persist(); applySettings();
     });
 
@@ -684,7 +689,10 @@
   }
 
   // Per le fasi successive (riga Axenita, foglio paziente) e per i test manuali
-  E.ui = { getState: () => lastAssessment, getSettings: () => settings, update: update };
+  E.ui = {
+    getState: () => lastAssessment, getSettings: () => settings, update: update,
+    t: (key, params) => t(key, params), getLang: () => lang, form: form
+  };
 
   init();
 })();

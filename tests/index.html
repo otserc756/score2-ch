@@ -42,6 +42,7 @@
   <script src="../src/ui/sheet.js"></script>
   <script src="../src/ui/pdf.js"></script>
   <script src="../src/ui/sheetpdf.js"></script>
+  <script src="../src/archive/archive.js"></script>
   <script src="harness.js"></script>
   <script src="score2.test.js"></script>
   <script src="score2op.test.js"></script>
@@ -60,6 +61,7 @@
   <script src="sheet.test.js"></script>
   <script src="sheetpdf.test.js"></script>
   <script src="mdcalc.test.js"></script>
-  <script>window.testResults = ESCTest.run(document.getElementById('results'));</script>
+  <script src="archive.test.js"></script>
+  <script>ESCTest.run(document.getElementById('results')).then(function (r) { window.testResults = r; });</script>
 </body>
 </html>

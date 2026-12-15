@@ -18,13 +18,15 @@ App per calcolare il rischio cardiovascolare a 10 anni con **SCORE2**, **SCORE2-
 - **Riga per la cartella clinica** (Axenita), da copiare con un clic, senza dati anagrafici.
 - **Foglio A4 per il paziente**, a colori e leggibile anche in bianco e nero: si scarica direttamente in PDF con un clic, oppure si stampa.
 - **Promemoria per il medico**, con le fonti delle linee guida ESC per ogni voce.
+- **Archivio online facoltativo dei pazienti degli ultimi 15 giorni**, cifrato end-to-end: si ritrova un paziente da qualsiasi computer, si aggiornano i valori alla visita successiva e si ricalcola lo score. Ogni paziente si cancella da solo 15 giorni dopo l'ultimo salvataggio. Vedi [docs/archivio-online.md](docs/archivio-online.md).
 - **Due lingue**, italiano e tedesco. La lingua del foglio paziente si sceglie a parte da quella dell'interfaccia.
 
 ## Privacy
 
-- Tutti i calcoli avvengono **nel computer**, dentro il browser. Nessun dato viene inviato in rete: la pagina blocca qualsiasi connessione verso l'esterno.
+- Tutti i calcoli avvengono **nel computer**, dentro il browser. La pagina blocca qualsiasi connessione verso l'esterno, tranne verso il server dell'archivio online (indirizzi `*.workers.dev`), se lo usi.
 - **I dati del paziente non vengono salvati**: chiudendo la pagina o premendo «Nuovo paziente» spariscono.
-- Si salvano solo le **impostazioni dello studio**, nel browser: lingue, regione di rischio, intestazione e logo. Oltre a queste, il browser ricorda solo che l'avviso iniziale è stato confermato.
+- **Eccezione: l'archivio online facoltativo.** Se lo configuri, i pazienti che salvi con «Salva nell'archivio» vengono **cifrati nel browser** con la tua password prima dell'invio. Il server riceve solo dati illeggibili e li cancella 15 giorni dopo l'ultimo salvataggio. La password non lascia mai il computer. Dettagli e limiti in [docs/archivio-online.md](docs/archivio-online.md).
+- Si salvano solo le **impostazioni dello studio**, nel browser: lingue, regione di rischio, intestazione, logo e l'indirizzo del server dell'archivio. Oltre a queste, il browser ricorda solo che l'avviso iniziale è stato confermato.
 - Durante la beta il sito chiede ai motori di ricerca di **non indicizzarlo**: per usarlo serve il link.
 - Nessuna statistica d'uso, nessun font o script esterno.
 
@@ -102,6 +104,8 @@ I coefficienti dei modelli sono stati confrontati con il pacchetto R RiskScoresc
   - `src/calc/`: il motore di calcolo, con funzioni pure e testabili (modelli, categorie, checklist, scenari, conversioni, eGFR);
   - `src/ui/`: l'interfaccia, la riga per Axenita, il foglio paziente (anche in PDF, con il piccolo generatore `pdf.js`), le impostazioni e la registrazione dell'app installabile;
   - `src/i18n/`: i testi dell'interfaccia. Per aggiungere il francese: copiare `it.js` in `fr.js`, tradurlo e aggiungere `'fr'` in `i18n.js`, `settings.js` e `index.html`;
+  - `src/archive/`: l'archivio online cifrato (chiavi, cifratura, dialogo con il server); il pannello è in `src/ui/archivepanel.js`;
+  - `server/`: il Cloudflare Worker che conserva i dati cifrati dell'archivio;
   - `src/reminders/`: i promemoria per il medico e le fonti, facili da aggiornare quando cambiano le linee guida;
   - `config.js`: le impostazioni predefinite;
   - `docs/`: la specifica e la verifica sulle linee guida.

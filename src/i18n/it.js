@@ -9,7 +9,7 @@
       title: 'Rischio cardiovascolare a 10 anni',
       subtitle: 'SCORE2 · SCORE2-OP · SCORE2-Diabetes (ESC)',
       disclaimer: 'Strumento di supporto alla decisione clinica, non è un dispositivo medico certificato. Il risultato va interpretato dal medico.',
-      privacy: 'Tutti i calcoli avvengono in questo computer. I dati del paziente non vengono salvati né inviati.'
+      privacy: 'Tutti i calcoli avvengono in questo computer. I dati del paziente non vengono salvati né inviati, a meno di salvarli nell\'archivio online, cifrato prima dell\'invio.'
     },
     actions: {
       newPatient: 'Nuovo paziente',
@@ -195,9 +195,22 @@
       resetConfirm: 'Ripristinare le impostazioni predefinite? L\'intestazione dello studio verrà cancellata.',
       importError: 'File non valido: impostazioni non importate.',
       imported: 'Impostazioni importate.',
-      storageNote: 'Le impostazioni restano solo in questo browser. Esportale per trasferirle su un altro computer. I dati dei pazienti non vengono mai salvati.',
+      storageNote: 'Le impostazioni restano solo in questo browser. Esportale per trasferirle su un altro computer. I dati dei pazienti non vengono salvati in questo browser.',
       storageUnavailable: 'Questo browser non permette di salvare le impostazioni: valgono solo fino alla chiusura della pagina.',
-      version: 'Versione {version} ({build})'
+      version: 'Versione {version} ({build})',
+      archive: 'Archivio online (pazienti degli ultimi 15 giorni)',
+      archiveUrl: 'Indirizzo del server (Cloudflare Worker)',
+      archiveUrlHelp: 'Per esempio https://score2-archivio.nome.workers.dev. Lascia vuoto per non usare l\'archivio. La guida è in docs/archivio-online.md.',
+      archiveUrlInvalid: 'Indirizzo non valido: deve essere del tipo https://….workers.dev',
+      archiveSetup: 'Prepara il server (una volta sola)',
+      archiveSetupHelp: 'Scegli la password dell\'archivio, di almeno {min} caratteri. L\'app genera due valori da inserire nel Worker. La password non viene salvata da nessuna parte: se la dimentichi, i dati sono persi (al massimo 15 giorni).',
+      archivePassword: 'Nuova password',
+      archivePasswordRepeat: 'Ripeti la password',
+      archiveGenerate: 'Genera i valori',
+      archiveGenerating: 'Calcolo…',
+      archiveTooShort: 'La password deve avere almeno {min} caratteri.',
+      archiveMismatch: 'Le due password non coincidono.',
+      archiveValues: 'Inserisci questi due valori nel Worker come segreti KDF_SALT e AUTH_HASH. Se li cambi, i pazienti già salvati non saranno più leggibili.'
     },
     disclaimer: {
       title: 'Prima di iniziare',
@@ -205,8 +218,40 @@
       notDevice: 'Non è un dispositivo medico certificato.',
       interpret: 'Il risultato è una stima statistica: va interpretato dal medico insieme alla situazione clinica del paziente e non sostituisce il giudizio clinico né le linee guida originali. L\'uso avviene sotto la responsabilità del medico.',
       beta: 'È una versione beta, in fase di prova.',
-      privacy: 'I dati dei pazienti restano su questo computer: non vengono salvati né inviati.',
+      privacy: 'I dati dei pazienti restano su questo computer e non vengono salvati né inviati. Fa eccezione l\'archivio online facoltativo dei pazienti degli ultimi 15 giorni: i dati vengono cifrati su questo computer prima dell\'invio e sono leggibili solo con la tua password.',
       accept: 'Ho capito, continua'
+    },
+    archive: {
+      open: 'Pazienti recenti',
+      title: 'Pazienti degli ultimi 15 giorni',
+      save: 'Salva nell\'archivio',
+      saving: 'Salvataggio…',
+      saved: 'Salvato nell\'archivio cifrato alle {time}.',
+      needName: 'Per salvare servono cognome e data di nascita.',
+      notConfigured: 'L\'archivio online non è configurato: indirizzo del server nelle Impostazioni.',
+      password: 'Password dell\'archivio',
+      unlock: 'Sblocca',
+      unlocking: 'Apertura…',
+      lock: 'Blocca',
+      lockedHint: 'I dati sono cifrati: inserisci la password per vederli. La password non viene inviata.',
+      unlockToSave: 'Inserisci la password per salvare il paziente.',
+      empty: 'Nessun paziente negli ultimi 15 giorni.',
+      load: 'Apri',
+      delete: 'Elimina',
+      deleteConfirm: 'Eliminare {name} dall\'archivio?',
+      visit: 'visita del {date}',
+      expires: 'si cancella il {date}',
+      loaded: 'Dati della visita del {date} caricati. Aggiorna i valori e salva.',
+      autoLocked: 'Archivio bloccato dopo {minutes} minuti di inattività.',
+      privacy: 'Cifrato su questo computer prima dell\'invio: senza la password i dati non sono leggibili, nemmeno da chi gestisce il server. Ogni paziente si cancella 15 giorni dopo l\'ultimo salvataggio.',
+      errors: {
+        unauthorized: 'Password errata.',
+        locked: 'Troppi tentativi errati: riprova tra 15 minuti.',
+        network: 'Server non raggiungibile. Controlla la connessione a internet.',
+        notConfigured: 'Il server non è ancora configurato (KDF_SALT e AUTH_HASH).',
+        server: 'Errore del server. Riprova.',
+        crypto: 'Questo browser non permette la cifratura (serve la versione dal sito, in https).'
+      }
     },
     reminders: {
       title: 'Promemoria per il medico',

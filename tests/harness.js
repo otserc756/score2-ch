@@ -44,7 +44,8 @@
         axenita: require('../src/ui/axenita.js'),
         sheet: require('../src/ui/sheet.js'),
         pdf: require('../src/ui/pdf.js'),
-        sheetPdf: require('../src/ui/sheetpdf.js')
+        sheetPdf: require('../src/ui/sheetpdf.js'),
+        archive: require('../src/archive/archive.js')
       }
     };
     return;
@@ -71,27 +72,32 @@
     }
   };
 
+  /** Esegue i test uno dopo l'altro; quelli che restituiscono una promessa vengono attesi. */
   function run(container) {
     var passed = 0, failed = 0, lines = [];
+    var chain = Promise.resolve();
     tests.forEach(function (t) {
-      try { t.fn(); passed++; lines.push({ ok: true, name: t.name }); }
-      catch (e) { failed++; lines.push({ ok: false, name: t.name, error: e.message }); }
+      chain = chain.then(function () { return t.fn(); })
+        .then(function () { passed++; lines.push({ ok: true, name: t.name }); },
+          function (e) { failed++; lines.push({ ok: false, name: t.name, error: e && e.message }); });
     });
-    if (container) {
-      var summary = document.createElement('p');
-      summary.className = failed ? 'summary fail' : 'summary pass';
-      summary.textContent = (failed ? '✗ ' : '✓ ') + passed + ' superati, ' + failed + ' falliti, ' + tests.length + ' in totale';
-      container.appendChild(summary);
-      var ul = document.createElement('ul');
-      lines.forEach(function (l) {
-        var li = document.createElement('li');
-        li.className = l.ok ? 'pass' : 'fail';
-        li.textContent = (l.ok ? '✓ ' : '✗ ') + l.name + (l.error ? ' — ' + l.error : '');
-        ul.appendChild(li);
-      });
-      container.appendChild(ul);
-    }
-    return { passed: passed, failed: failed, total: tests.length, results: lines };
+    return chain.then(function () {
+      if (container) {
+        var summary = document.createElement('p');
+        summary.className = failed ? 'summary fail' : 'summary pass';
+        summary.textContent = (failed ? '✗ ' : '✓ ') + passed + ' superati, ' + failed + ' falliti, ' + tests.length + ' in totale';
+        container.appendChild(summary);
+        var ul = document.createElement('ul');
+        lines.forEach(function (l) {
+          var li = document.createElement('li');
+          li.className = l.ok ? 'pass' : 'fail';
+          li.textContent = (l.ok ? '✓ ' : '✗ ') + l.name + (l.error ? ' — ' + l.error : '');
+          ul.appendChild(li);
+        });
+        container.appendChild(ul);
+      }
+      return { passed: passed, failed: failed, total: tests.length, results: lines };
+    });
   }
 
   root.ESCTest = {
