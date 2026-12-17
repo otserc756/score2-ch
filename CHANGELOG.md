@@ -5,6 +5,11 @@ Le versioni 0.x sono **beta**, in prova in studio. Su GitHub sono pubblicate com
 
 Il formato di ogni versione è: **Aggiunto** (funzioni nuove), **Modificato** (cambiamenti a funzioni esistenti), **Corretto** (errori risolti), **Contenuti clinici** (cambiamenti di soglie, obiettivi o testi basati sulle linee guida).
 
+## [0.10.1] – 17.12.2026
+
+### Contenuti clinici
+- **Prevenzione primaria dai 70 anni**: con rischio alto o molto alto dallo score, il risultato e la riga per Axenita ricordano che la statina «si può considerare» (ESC 2021, classe IIb) e che l'obiettivo LDL si decide con il paziente, secondo fragilità, comorbilità, politerapia e aspettativa di vita. La nota non compare con ASCVD accertata né quando la categoria viene da altre condizioni (per esempio IRC o ipercolesterolemia familiare).
+
 ## [0.10.0] – 15.12.2026
 
 ### Aggiunto

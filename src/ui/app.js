@@ -292,6 +292,7 @@
         target: ldlTargetText(a.esc2025.ldlTarget)
       }) }));
     }
+    if (a.olderPrimary) notes.appendChild(el('li', { class: 'note-info', text: t('result.olderPrimary') }));
     a.checklist.conditions.forEach((c) => {
       notes.appendChild(el('li', { class: 'note-condition', text: t('conditions.' + c.code) }));
     });

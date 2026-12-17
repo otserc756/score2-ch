@@ -34,6 +34,23 @@
     assert.ok(de.indexOf('Risiko sehr hoch (ESC/EAS 2025: hoch)') > 0, de);
   });
 
+  test('Axenita: nota per la prevenzione primaria dai 70 anni', function () {
+    var old = { age: 75, sex: 'male', smoker: false, diabetes: false, sbp: 145, totalChol: 5.5, hdl: 1.3, region: 'low' };
+    var a = A.assess(old, {});
+    assert.ok(a.category === 'high' || a.category === 'veryHigh', a.category);
+    var s = line(old);
+    assert.ok(s.indexOf('Obiettivo LDL <1.8 mmol/L e riduzione ≥50%. Prevenzione primaria ≥70 a: statina da considerare (ESC 2021, IIb)') > 0, s);
+    var de = line(old, {}, 'de');
+    assert.ok(de.indexOf('Primärprävention ab 70 J: Statin erwägen (ESC 2021, IIb)') > 0, de);
+    assert.ok(de.indexOf('ß') < 0);
+    // Sotto i 70 anni, con ASCVD o con rischio basso-moderato: nessuna nota
+    assert.ok(line(ex).indexOf('Prevenzione primaria') < 0);
+    assert.ok(line(old, { ascvd: true }).indexOf('Prevenzione primaria') < 0);
+    var low = { age: 72, sex: 'female', smoker: false, diabetes: false, sbp: 115, totalChol: 4.5, hdl: 1.9, region: 'low' };
+    assert.ok(['low', 'lowModerate', 'moderate'].indexOf(A.assess(low, {}).category) >= 0, A.assess(low, {}).category);
+    assert.ok(line(low).indexOf('Prevenzione primaria') < 0);
+  });
+
   test('Axenita: nessun dato anagrafico anche se presente nell\'input', function () {
     var p = Object.assign({ firstName: 'Mario', lastName: 'Rossi', birthDate: '15.03.1957' }, ex);
     var s = line(p);

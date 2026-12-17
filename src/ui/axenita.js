@@ -98,6 +98,7 @@
     if (outside.length) line += ' ' + t('axenita.outOfRange', { list: outside.join(', ') });
 
     if (a.ldlTarget) line += ' ' + ldlTargetText(a.ldlTarget, t);
+    if (a.olderPrimary) line += ' ' + t('axenita.olderPrimary');
     return line;
   }
 

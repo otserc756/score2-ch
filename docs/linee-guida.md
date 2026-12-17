@@ -57,6 +57,11 @@ Le tabelle delle linee guida su academic.oup.com sono in gran parte immagini. Pe
   - Non vale per SCORE2-Diabetes: nel diabete l'aggiornamento 2025 classifica in base alla durata della malattia e ai fattori di rischio, non con lo score.
   - Aggiunto anche l'obiettivo non-HDL < 3.8 mmol/L per il rischio basso (guida USZ 2026).
 
+- **D. Prevenzione primaria dai 70 anni** (decisione del 17.12.2026).
+  - ESC 2021: in prevenzione primaria dai 70 anni la statina «si può considerare» se il rischio è alto o molto alto (classe IIb). Dopo i 70 anni il rischio a 10 anni dipende soprattutto dall'età.
+  - Il risultato e la riga per Axenita mostrano una nota: terapia da considerare e obiettivo LDL da decidere con il paziente (fragilità, comorbilità, politerapia, aspettativa di vita).
+  - Solo se la categoria viene dallo score: non con ASCVD accertata né con categoria dovuta ad altre condizioni (IRC, ipercolesterolemia familiare, danno d'organo da diabete), dove valgono le raccomandazioni specifiche.
+
 ## Punti aperti
 
 - **B. Diabetici di 70 anni o più.**

@@ -59,6 +59,11 @@
       }
     }
 
+    // Prevenzione primaria dai 70 anni con rischio alto o molto alto dallo score:
+    // ESC 2021 dice che la statina "si può considerare" (classe IIb), quindi obiettivo da decidere col paziente.
+    var olderPrimary = !!(score && checked.scoreApplies && !categoryFromConditions &&
+      isNum(input.age) && input.age >= 70 && (finalCategory === 'high' || finalCategory === 'veryHigh'));
+
     return {
       calc: calc,
       score: score,                     // categoria dallo score (null se non calcolabile)
@@ -67,6 +72,7 @@
       category: finalCategory,          // categoria finale (la più grave)
       categoryFromConditions: categoryFromConditions,
       esc2025: esc2025,                 // categoria con le soglie fisse 2025 (null se non pertinente)
+      olderPrimary: olderPrimary,       // ≥ 70 anni in prevenzione primaria: terapia da considerare (IIb)
       ldlTarget: finalCategory ? categories.ldlTarget(finalCategory) : null,
       lipids: lipids,
       whatIf: calc.ok ? whatif.scenarios(input) : null
