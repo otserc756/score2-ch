@@ -292,6 +292,12 @@
         target: ldlTargetText(a.esc2025.ldlTarget)
       }) }));
     }
+    if (a.ckdAddon) {
+      notes.appendChild(el('li', { class: 'note-info', text: t(a.ckdAddon.usedAcr ? 'result.ckdAddonAcr' : 'result.ckdAddonEgfr', {
+        percent: a.ckdAddon.percent.toFixed(1),
+        category: t('categories.' + a.ckdAddon.category)
+      }) + (a.ckdAddon.higher ? ' ' + t('result.ckdAddonHigher') : '') }));
+    }
     if (a.olderPrimary) notes.appendChild(el('li', { class: 'note-info', text: t('result.olderPrimary') }));
     a.checklist.conditions.forEach((c) => {
       notes.appendChild(el('li', { class: 'note-condition', text: t('conditions.' + c.code) }));

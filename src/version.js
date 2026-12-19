@@ -5,5 +5,5 @@
 (function (root) {
   'use strict';
   var NS = (root.ESCScore = root.ESCScore || {});
-  NS.version = { app: '0.10.1', channel: 'beta', build: 'dev' };
+  NS.version = { app: '0.11.0', channel: 'beta', build: 'dev' };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

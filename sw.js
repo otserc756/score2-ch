@@ -27,6 +27,7 @@ const FILES = [
   'src/calc/calibration.js',
   'src/calc/score2.js',
   'src/calc/score2op.js',
+  'src/calc/ckdaddon.js',
   'src/calc/score2diabetes.js',
   'src/calc/units.js',
   'src/calc/egfr.js',

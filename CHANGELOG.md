@@ -5,6 +5,14 @@ Le versioni 0.x sono **beta**, in prova in studio. Su GitHub sono pubblicate com
 
 Il formato di ogni versione è: **Aggiunto** (funzioni nuove), **Modificato** (cambiamenti a funzioni esistenti), **Corretto** (errori risolti), **Contenuti clinici** (cambiamenti di soglie, obiettivi o testi basati sulle linee guida).
 
+## [0.11.0] – 19.12.2026
+
+### Aggiunto
+- **Componente IRC ("CKD Add-on", Matsushita 2023)** per SCORE2 e SCORE2-OP. Se c'è IRC (eGFR < 60 o albuminuria da A2 in su), il risultato e la riga per Axenita mostrano anche il rischio corretto con eGFR e, se inserito, ACR, con la sua categoria. La categoria principale non cambia. Verificata sugli esempi del materiale supplementare dell'articolo.
+
+### Contenuti clinici
+- **SCORE2-Diabetes resta limitato a 40–69 anni.** Il calcolatore ufficiale degli autori (Appendix 2 dell'articolo) accetta solo età 40–69 e le carte del rischio coprono solo questa fascia: dai 70 anni si continua con SCORE2-OP.
+
 ## [0.10.1] – 17.12.2026
 
 ### Contenuti clinici

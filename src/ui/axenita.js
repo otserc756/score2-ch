@@ -97,6 +97,12 @@
       .map(function (w) { return t('axenita.field.' + w.field); });
     if (outside.length) line += ' ' + t('axenita.outOfRange', { list: outside.join(', ') });
 
+    if (a.ckdAddon) {
+      line += ' ' + t(a.ckdAddon.usedAcr ? 'axenita.ckdAddonAcr' : 'axenita.ckdAddonEgfr', {
+        percent: a.ckdAddon.percent.toFixed(1),
+        category: t('categories.' + a.ckdAddon.category)
+      });
+    }
     if (a.ldlTarget) line += ' ' + ldlTargetText(a.ldlTarget, t);
     if (a.olderPrimary) line += ' ' + t('axenita.olderPrimary');
     return line;

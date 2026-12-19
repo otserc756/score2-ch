@@ -62,13 +62,27 @@ Le tabelle delle linee guida su academic.oup.com sono in gran parte immagini. Pe
   - Il risultato e la riga per Axenita mostrano una nota: terapia da considerare e obiettivo LDL da decidere con il paziente (fragilità, comorbilità, politerapia, aspettativa di vita).
   - Solo se la categoria viene dallo score: non con ASCVD accertata né con categoria dovuta ad altre condizioni (IRC, ipercolesterolemia familiare, danno d'organo da diabete), dove valgono le raccomandazioni specifiche.
 
+- **E. Componente IRC (CKD add-on)** (decisione del 19.12.2026).
+  - Fonte: Matsushita K et al., Eur J Prev Cardiol 2023;30:8-16, materiale supplementare (eAppendix 1.1.2, tabelle A e B, Web Table 2). Codice in `src/calc/ckdaddon.js`.
+  - Il rischio SCORE2/SCORE2-OP viene corretto per la differenza tra eGFR e ACR misurati e quelli attesi dai fattori di rischio: rischio nuovo = 1 − (1 − rischio)^exp(…). Prima l'eGFR, poi l'ACR se noto.
+  - Verifica: gli esempi 1.1 e 1.2 del supplemento danno 4.70% e 6.08% (nel testo 4.68% e 6.07%, per arrotondamenti intermedi; rifacendo a mano i loro passaggi si ottiene 4.70%).
+  - Incongruenze del supplemento e scelte fatte:
+    - l'esempio 1.2 scrive «– 0.4057» per il termine eGFR < 60 dell'ACR atteso, ma lo somma con segno +; si usa il segno + della formula e della Web Table 2;
+    - la formula SCORE2-OP ha anche un termine per eGFR ≥ 90, mentre il testo dice che la correzione si applica solo sotto 90: non lo si usa, come per SCORE2;
+    - l'esempio parte da un rischio SCORE2 dell'1.96% per il paziente A; l'app, verificata su MDCalc, dà 2.48% per gli stessi valori. La differenza riguarda il rischio di partenza, non la componente IRC.
+  - Si mostra solo se c'è IRC (eGFR < 60 o ACR ≥ 3 mg/mmol), solo con SCORE2/SCORE2-OP e se lo score è applicabile. Non con SCORE2-Diabetes, che contiene già l'eGFR.
+  - **Informazione aggiuntiva: la categoria principale non cambia.** Le categorie IRC di ESC/ERA 2026 (spunte della checklist) restano. Il testo esatto della linea guida 2026 sull'uso del CKD add-on non è stato ancora riletto: se lo raccomanda come stima principale, la scelta va rivista.
+- **F. SCORE2-Diabetes dai 70 anni** (verifica del 19.12.2026).
+  - Il calcolatore ufficiale (Appendix 2 dell'articolo, Excel) accetta solo età intere 40–69; le carte del rischio (Appendix 1) coprono 40–54 e 55–69; la ricalibrazione usa solo i fattori di SCORE2. Non esiste una versione pubblicata per i 70 anni e oltre.
+  - Si mantiene SCORE2-OP dai 70 anni, con l'avviso `op_diabetes`. Resta da rileggere la raccomandazione di ESC/ERA 2026 citata al punto B.
+
 ## Punti aperti
 
 - **B. Diabetici di 70 anni o più.**
   - ESC 2023 indica SCORE2-Diabetes per 40–69 anni e non dice nulla oltre i 70.
   - La linea guida ESC/ERA 2026 su CV e IRC indica SCORE2-Diabetes **dai 40 anni, senza limite superiore**.
   - L'app usa SCORE2-OP oltre i 69 anni, come nella specifica, con le soglie per età di ESC 2021, e mostra un avviso (`op_diabetes`).
-- **C. Componente IRC (CKD add-on).** La linea guida 2026 raccomanda SCORE2 / SCORE2-OP con il "CKD add-on", cioè con eGFR e albuminuria nel modello, nei pazienti con IRC. Non è implementato: richiede coefficienti aggiuntivi (Matsushita et al., 2023) da reperire e verificare.
+- **C. Componente IRC (CKD add-on).** Implementata il 19.12.2026, vedi la decisione E.
 
 ## Da verificare a mano sul PDF
 

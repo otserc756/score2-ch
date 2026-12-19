@@ -25,6 +25,7 @@
         calibration: require('../src/calc/calibration.js'),
         score2: require('../src/calc/score2.js'),
         score2op: require('../src/calc/score2op.js'),
+        ckdaddon: require('../src/calc/ckdaddon.js'),
         score2diabetes: require('../src/calc/score2diabetes.js'),
         units: require('../src/calc/units.js'),
         egfr: require('../src/calc/egfr.js'),

@@ -11,6 +11,7 @@
   var checklist = isNode ? require('./checklist.js') : NS.checklist;
   var units = isNode ? require('./units.js') : NS.units;
   var whatif = isNode ? require('./whatif.js') : NS.whatif;
+  var ckdaddon = isNode ? require('./ckdaddon.js') : NS.ckdaddon;
 
   function isNum(x) { return typeof x === 'number' && isFinite(x); }
 
@@ -59,6 +60,26 @@
       }
     }
 
+    // Componente IRC (Matsushita 2023): solo SCORE2/SCORE2-OP, solo se c'è IRC
+    // (eGFR < 60 o albuminuria ≥ A2). Informazione in più: non cambia la categoria principale.
+    var ckd = null;
+    if (score && checked.scoreApplies && isNum(input.egfr)) {
+      var a2 = isNum(input.acr) && checklist.acrClass(input.acr, input.acrUnit || 'mg/mmol') !== 'A1';
+      if (input.egfr < 60 || a2) {
+        var add = ckdaddon.compute(calc.model, calc.risk, input);
+        if (add) {
+          var ckdCat = categories.fromScore(calc.model, input.age, add.risk);
+          ckd = {
+            risk: add.risk,
+            percent: ckdCat.percent,
+            usedAcr: add.usedAcr,
+            category: ckdCat.category,
+            higher: categories.RANK[ckdCat.category] > categories.RANK[finalCategory]
+          };
+        }
+      }
+    }
+
     // Prevenzione primaria dai 70 anni con rischio alto o molto alto dallo score:
     // ESC 2021 dice che la statina "si può considerare" (classe IIb), quindi obiettivo da decidere col paziente.
     var olderPrimary = !!(score && checked.scoreApplies && !categoryFromConditions &&
@@ -72,6 +93,7 @@
       category: finalCategory,          // categoria finale (la più grave)
       categoryFromConditions: categoryFromConditions,
       esc2025: esc2025,                 // categoria con le soglie fisse 2025 (null se non pertinente)
+      ckdAddon: ckd,                    // rischio con la componente IRC (null se non pertinente)
       olderPrimary: olderPrimary,       // ≥ 70 anni in prevenzione primaria: terapia da considerare (IIb)
       ldlTarget: finalCategory ? categories.ldlTarget(finalCategory) : null,
       lipids: lipids,
