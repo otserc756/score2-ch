@@ -120,7 +120,7 @@ I coefficienti dei modelli sono stati confrontati con il pacchetto R RiskScoresc
   python3 -m http.server 8765
   ```
   Poi aprire http://localhost:8765. Con `?anteprima` nell'indirizzo si vede il foglio A4 a schermo; con `?sw` si attiva la modalità offline anche in locale.
-- **Pubblicazione.** A ogni modifica sul branch `main`, una GitHub Action esegue i test e pubblica il sito su GitHub Pages. Un tag `vX.Y.Z` crea una release con lo zip da scaricare.
+- **Pubblicazione.** A ogni modifica sul branch `main`, una GitHub Action esegue i test e pubblica il sito su GitHub Pages. Quando la versione in `src/version.js` cambia, un'altra Action crea da sola il tag `vX.Y.Z` e la release con lo zip da scaricare (funziona anche creando il tag a mano).
 
 ## Licenza
 
