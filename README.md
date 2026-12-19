@@ -4,7 +4,7 @@ App per calcolare il rischio cardiovascolare a 10 anni con **SCORE2**, **SCORE2-
 
 > **Avvertenza.** È uno strumento di supporto alla decisione clinica, **non un dispositivo medico certificato**. Il risultato va interpretato dal medico, insieme alla situazione clinica del paziente.
 
-> **Versione beta (0.9).** L'app è in fase di prova in studio. Le versioni 0.x sono pubblicate su GitHub come «pre-release»; la 1.0 arriverà dopo il periodo di test. Cosa cambia in ogni versione: [note di versione](CHANGELOG.md).
+> **Versione beta (0.11).** L'app è in fase di prova in studio. Le versioni 0.x sono pubblicate su GitHub come «pre-release»; la 1.0 arriverà dopo il periodo di test. Cosa cambia in ogni versione: [note di versione](CHANGELOG.md).
 
 ## Cosa fa
 
@@ -13,6 +13,9 @@ App per calcolare il rischio cardiovascolare a 10 anni con **SCORE2**, **SCORE2-
   - SCORE2-Diabetes tra 40 e 69 anni con diabete tipo 2;
   - SCORE2-OP tra 70 e 89 anni.
 - **Calcola** il rischio a 10 anni e la categoria (soglie per età ESC 2021, oppure ESC 2023 per il diabete), il non-HDL, l'LDL con Friedewald e l'obiettivo LDL.
+- **Confronto con ESC/EAS 2025:** se le soglie fisse dell'aggiornamento 2025 danno una categoria diversa, il risultato lo segnala con l'obiettivo LDL corrispondente. Un'opzione la riporta anche nella riga per Axenita.
+- **Componente IRC (Matsushita 2023):** nei pazienti con insufficienza renale cronica mostra anche il rischio SCORE2 o SCORE2-OP corretto con eGFR e albuminuria, come informazione in più accanto alla categoria principale.
+- **Prevenzione primaria dai 70 anni:** con rischio alto o molto alto ricorda che la statina «si può considerare» (classe IIb) e che l'obiettivo si decide con il paziente.
 - **Controllo preliminare** delle condizioni che definiscono il rischio senza bisogno dello score: ASCVD, danno d'organo da diabete, insufficienza renale cronica, ipercolesterolemia familiare, fattore singolo marcatamente elevato. L'app propone le caselle deducibili dai valori inseriti.
 - **«Cosa cambia se…»:** stima del rischio smettendo di fumare, con PAS 130 mmHg, con il colesterolo totale ridotto di 1 mmol/L e, nel diabete, con HbA1c 53 mmol/mol.
 - **Riga per la cartella clinica** (Axenita), da copiare con un clic, senza dati anagrafici.
@@ -57,7 +60,7 @@ Dopo la prima apertura l'app funziona anche **senza internet**.
 4. Apri la cartella e fai doppio clic su **`index.html`**: l'app si apre nel browser.
 5. Per ritrovarla facilmente aggiungi la pagina ai preferiti, oppure crea un alias sulla scrivania: sul Mac tasto destro → «Crea alias», su Windows tasto destro → «Crea collegamento».
 
-In questo modo l'app non si installa come app vera e propria e non si aggiorna da sola.
+In questo modo l'app non si installa come app vera e propria, non si aggiorna da sola e non può usare l'archivio online.
 
 ## Primo avvio: impostazioni dello studio
 
@@ -84,24 +87,25 @@ Le impostazioni restano **solo in quel browser e su quel computer**. Per portarl
 - Mach F et al. *2019 ESC/EAS Guidelines for the management of dyslipidaemias.* Eur Heart J 2020;41:111-188. doi:10.1093/eurheartj/ehz455
 - Mach F et al. *2025 Focused Update of the 2019 ESC/EAS Guidelines for the management of dyslipidaemias.* Eur Heart J 2025;46:4359.
 - *2026 ESC/ERA Guidelines on cardiovascular disease and chronic kidney disease.* Eur Heart J 2026. doi:10.1093/eurheartj/ehag098
+- Matsushita K et al. *Including measures of chronic kidney disease to improve cardiovascular risk prediction by SCORE2 and SCORE2-OP.* Eur J Prev Cardiol 2023;30:8-16. doi:10.1093/eurjpc/zwac176
 - Inker LA et al. *New creatinine- and cystatin C-based equations to estimate GFR without race* (CKD-EPI 2021). N Engl J Med 2021;385:1737-1749.
 
-I coefficienti dei modelli sono stati confrontati con il pacchetto R RiskScorescvd e con gli esempi pubblicati dall'ESC. Il confronto puntuale con le linee guida, le scelte fatte e i punti aperti sono in [docs/linee-guida.md](docs/linee-guida.md).
+I coefficienti dei modelli sono stati confrontati con il pacchetto R RiskScorescvd, con gli esempi pubblicati dall'ESC e con il calcolatore MDCalc (36 casi identici). La componente IRC è verificata sugli esempi del materiale supplementare di Matsushita 2023. Il confronto puntuale con le linee guida, le scelte fatte e i punti aperti sono in [docs/linee-guida.md](docs/linee-guida.md).
 
 ## Limiti d'uso
 
 - Vale per **persone senza malattia cardiovascolare nota**, tra 40 e 89 anni. Fuori da questa fascia d'età lo score non viene calcolato.
-- In presenza di ASCVD, danno d'organo severo da diabete, IRC moderata o severa o ipercolesterolemia familiare **lo score non si applica**: la categoria è data dalla condizione.
+- In presenza di ASCVD, danno d'organo severo da diabete, IRC moderata o severa o ipercolesterolemia familiare **lo score non si applica**: la categoria è data dalla condizione. Con l'IRC il rischio con la componente IRC resta visibile come informazione.
 - In chi assume già farmaci ipolipemizzanti, il rischio va interpretato con cautela.
 - Gli scenari «cosa cambia se» sono **stime indicative**: i modelli predicono il rischio di chi ha quei valori, non l'effetto di un intervento.
-- Per i diabetici dai 70 anni si usa SCORE2-OP, che considera il diabete ma non HbA1c, eGFR ed età alla diagnosi.
+- Per i diabetici dai 70 anni si usa SCORE2-OP, che considera il diabete ma non HbA1c, eGFR ed età alla diagnosi: SCORE2-Diabetes è stato sviluppato e pubblicato solo per 40–69 anni.
 - L'app non sostituisce la valutazione clinica né le linee guida originali.
 
 ## Per chi sviluppa
 
 - **Nessuna dipendenza e nessun passaggio di compilazione.** HTML, CSS e JavaScript semplice, che funzionano anche aprendo `index.html` da una cartella.
 - **Struttura del codice:**
-  - `src/calc/`: il motore di calcolo, con funzioni pure e testabili (modelli, categorie, checklist, scenari, conversioni, eGFR);
+  - `src/calc/`: il motore di calcolo, con funzioni pure e testabili (modelli, componente IRC, categorie, checklist, scenari, conversioni, eGFR);
   - `src/ui/`: l'interfaccia, la riga per Axenita, il foglio paziente (anche in PDF, con il piccolo generatore `pdf.js`), le impostazioni e la registrazione dell'app installabile;
   - `src/i18n/`: i testi dell'interfaccia. Per aggiungere il francese: copiare `it.js` in `fr.js`, tradurlo e aggiungere `'fr'` in `i18n.js`, `settings.js` e `index.html`;
   - `src/archive/`: l'archivio online cifrato (chiavi, cifratura, dialogo con il server); il pannello è in `src/ui/archivepanel.js`;

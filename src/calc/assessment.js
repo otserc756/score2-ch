@@ -62,8 +62,13 @@
 
     // Componente IRC (Matsushita 2023): solo SCORE2/SCORE2-OP, solo se c'è IRC
     // (eGFR < 60 o albuminuria ≥ A2). Informazione in più: non cambia la categoria principale.
+    // Resta anche con IRC moderata o severa spuntata (è fatta proprio per questi pazienti),
+    // non con le altre condizioni che rendono lo score non applicabile (ASCVD, FH, ...).
+    var otherBlock = checked.conditions.some(function (c) {
+      return c.scoreApplies === false && c.code !== 'ckdSevere' && c.code !== 'ckdModerate';
+    });
     var ckd = null;
-    if (score && checked.scoreApplies && isNum(input.egfr)) {
+    if (score && !otherBlock && isNum(input.egfr)) {
       var a2 = isNum(input.acr) && checklist.acrClass(input.acr, input.acrUnit || 'mg/mmol') !== 'A1';
       if (input.egfr < 60 || a2) {
         var add = ckdaddon.compute(calc.model, calc.risk, input);

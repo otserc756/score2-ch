@@ -5,6 +5,14 @@ Le versioni 0.x sono **beta**, in prova in studio. Su GitHub sono pubblicate com
 
 Il formato di ogni versione è: **Aggiunto** (funzioni nuove), **Modificato** (cambiamenti a funzioni esistenti), **Corretto** (errori risolti), **Contenuti clinici** (cambiamenti di soglie, obiettivi o testi basati sulle linee guida).
 
+## [0.11.1] – 19.12.2026
+
+### Corretto
+- **La componente IRC resta visibile anche quando nel controllo preliminare è spuntata l'IRC moderata o severa.** Prima spariva insieme allo score, proprio nei pazienti a cui è destinata. Non compare con le altre condizioni che rendono lo score non applicabile (ASCVD, ipercolesterolemia familiare, danno d'organo severo da diabete).
+
+### Modificato
+- README aggiornato: componente IRC, confronto ESC/EAS 2025, nota dai 70 anni, fonti e limiti.
+
 ## [0.11.0] – 19.12.2026
 
 ### Aggiunto

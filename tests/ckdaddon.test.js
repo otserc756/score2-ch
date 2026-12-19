@@ -76,6 +76,14 @@
     assert.equal(A.assess(ckdPt, { ascvd: true }).ckdAddon, null);
   });
 
+  test('Valutazione: componente IRC presente anche con IRC spuntata nella checklist', function () {
+    var mod = A.assess(ckdPt, { ckd: 'moderate' });
+    assert.equal(mod.checklist.scoreApplies, false);
+    assert.ok(mod.ckdAddon, 'IRC moderata');
+    assert.ok(A.assess(ckdPt, { ckd: 'severe' }).ckdAddon, 'IRC severa');
+    assert.equal(A.assess(ckdPt, { ckd: 'moderate', fh: 'fh' }).ckdAddon, null, 'con FH no');
+  });
+
   test('Axenita: riga con la componente IRC', function () {
     var s = X.buildLine(A.assess(ckdPt, {}), ckdPt, 'it');
     assert.ok(/Con componente IRC \(eGFR\): \d+\.\d% – rischio /.test(s), s);
